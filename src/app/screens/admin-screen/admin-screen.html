@@ -1,0 +1,45 @@
+<div class="container-fluid py-3">
+  <h2 class="mb-3">Administradores</h2>
+
+  <div class="table-responsive">
+    <table class="table table-striped table-hover">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Clave</th>
+          <th>Nombre</th>
+          <th>Apellidos</th>
+          <th>Correo</th>
+          <th>Teléfono</th>
+          <th>RFC</th>
+          <th>Edad</th>
+          <th>Ocupación</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (admin of lista_admins; track admin.id) {
+          <tr>
+            <td>{{ admin.id }}</td>
+            <td>{{ admin.clave_admin }}</td>
+            <td>{{ admin.user?.first_name }}</td>
+            <td>{{ admin.user?.last_name }}</td>
+            <td>{{ admin.user?.email }}</td>
+            <td>{{ admin.telefono }}</td>
+            <td>{{ admin.rfc }}</td>
+            <td>{{ admin.edad }}</td>
+            <td>{{ admin.ocupacion }}</td>
+            <td>
+              <button mat-icon-button color="primary" (click)="editarAdmin(admin.id)">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" (click)="eliminarAdmin(admin.id)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>
