@@ -57,10 +57,10 @@ export const routes: Routes = [
         path: 'registro-usuarios/:rol/:id',
         loadComponent: () => import('./screens/registro-usuarios-screen/registro-usuarios-screen').then(m => m.RegistroUsuariosScreen),
       },
-      // {
-      //   path: 'graficas',
-      //   loadComponent: () => import('./screens/graficas-screen/graficas-screen').then(m => m.GraficasScreen),
-      // }
+       {
+         path: 'graficas',
+         loadComponent: () => import('./screens/graficas-screen/graficas-screen').then(m => m.GraficasScreen),
+       }
     ]
   },
 
